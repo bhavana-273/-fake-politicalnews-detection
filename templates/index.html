@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>AI Fake News Detection</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="header">
+<h1>AI Fake News Detection System</h1>
+<p>NLP Based News Verification Platform</p>
+</div>
+
+<div class="container">
+
+<div class="card">
+
+<h2>Analyze News</h2>
+
+<form action="/predict" method="post">
+
+<textarea name="news" placeholder="Paste news article here..." required></textarea>
+
+<br>
+
+<button type="submit">Analyze</button>
+
+</form>
+
+</div>
+
+{% if prediction %}
+
+<div class="card">
+
+<h2>Detection Result</h2>
+
+<h3 style="color:{{color}}">{{prediction}}</h3>
+
+<h3>Model Confidence</h3>
+
+<div class="meter">
+<div class="meter-bar2" style="width: {{confidence}}%">
+{{confidence}}%
+</div>
+</div>
+
+<h3>Analyzed Text</h3>
+
+<p class="text-box">{{highlighted_text}}</p>
+
+</div>
+
+{% endif %}
+
+</div>
+
+</body>
+</html>
